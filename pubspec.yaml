@@ -6,8 +6,8 @@ issue_tracker: https://github.com/flutter/flutter/issues?q=is%3Aissue+is%3Aopen+
 version: 0.9.4+2
 
 environment:
-  sdk: ^3.4.0
-  flutter: ">=3.22.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 flutter:
   plugin:
@@ -18,13 +18,14 @@ flutter:
         fileName: file_selector_web.dart
 
 dependencies:
+  cross_file_web: ^1.1.1
   file_selector_platform_interface:
     git: https://github.com/kumsumit/file_selector_platform_interface.git
   flutter:
     sdk: flutter
   flutter_web_plugins:
     sdk: flutter
-  web: ">=0.5.1 <2.0.0"
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:

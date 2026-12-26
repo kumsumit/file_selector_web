@@ -4,6 +4,7 @@
 
 import 'dart:typed_data';
 
+import 'package:cross_file_web/cross_file_web.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:file_selector_web/file_selector_web.dart';
 import 'package:file_selector_web/src/dom_helper.dart';
@@ -37,7 +38,7 @@ void main() {
             await plugin.openFile(acceptedTypeGroups: <XTypeGroup>[typeGroup]);
 
         expect(file, isNotNull);
-        expect(file!.name, mockFile.name);
+        expect(await file!.name(), await mockFile.name());
         expect(await file.length(), 4);
         expect(await file.readAsString(), '1001');
         expect(await file.lastModified(), isNotNull);
@@ -82,12 +83,12 @@ void main() {
 
         expect(files.length, 2);
 
-        expect(files[0].name, mockFile1.name);
+        expect(await files[0].name(), await mockFile1.name());
         expect(await files[0].length(), 6);
         expect(await files[0].readAsString(), '123456');
         expect(await files[0].lastModified(), isNotNull);
 
-        expect(files[1].name, mockFile2.name);
+        expect(await files[1].name(), await mockFile2.name());
         expect(await files[1].length(), 0);
         expect(await files[1].readAsString(), '');
         expect(await files[1].lastModified(), isNotNull);
@@ -133,5 +134,7 @@ class MockDomHelper implements DomHelper {
 
 XFile createXFile(String content, String name) {
   final Uint8List data = Uint8List.fromList(content.codeUnits);
-  return XFile.fromData(data, name: name, lastModified: DateTime.now());
+  return ScopedStorageXFile.fromCreationParams(
+    WebScopedStorageXFileCreationParams.fromBytes(data, fileName: name),
+  );
 }

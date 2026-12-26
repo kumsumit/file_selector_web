@@ -2,17 +2,18 @@ name: file_selector_web_integration_tests
 publish_to: none
 
 environment:
-  sdk: ^3.4.0
-  flutter: ">=3.22.0"
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
 
 dependencies:
+  cross_file_web: ^1.1.1
   file_selector_platform_interface: 
     git: https://github.com/kumsumit/file_selector_platform_interface.git
   file_selector_web:
     path: ../
   flutter:
     sdk: flutter
-  web: ^1.0.0
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:
